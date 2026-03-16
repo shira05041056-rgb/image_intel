@@ -1,16 +1,6 @@
 
 from flask import Flask, render_template, request
 import os
-def fake_create_report(images_data, map_html, timeline_html, analysis):
-    """מדמה את יצירת דו"ח ה-HTML הסופי (יוחלף במודול של זוג B)"""
-    return f"""
-    <h1>דו"ח מודיעין תמונות (דמה)</h1>
-    <p>סך הכל תמונות: {analysis['total_images']} | תמונות עם GPS: {analysis['images_with_gps']}</p>
-    <hr>
-    {map_html}
-    <hr>
-    {timeline_html}
-    """
 app = Flask(__name__)
 
 
@@ -45,8 +35,8 @@ def analyze_images():
     analysis = analyze(images_data)
 
     # שלב 5: הרכבת דו"ח
-    # from report import create_report
-    report_html = fake_create_report(images_data, map_html, timeline_html, analysis)
+    from report import create_report
+    report_html = create_report(images_data, map_html, timeline_html, analysis)
 
     return report_html
 
