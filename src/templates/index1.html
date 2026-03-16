@@ -2,20 +2,131 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>Image Intel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Intel | System</title>
     <style>
-        body { font-family: Arial; max-width: 600px; margin: 50px auto; text-align: center; }
-        input, button { font-size: 18px; padding: 10px; margin: 10px; }
-        button { background: #2E86AB; color: white; border: none; cursor: pointer; }
+        :root {
+            --primary-color: #3f51b5; /* כחול מקצועי עדין */
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 420px;
+            text-align: right;
+        }
+
+        .header {
+            border-right: 4px solid var(--primary-color);
+            padding-right: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text-main);
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: #fff;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #303f9f;
+        }
+
+        .info-footer {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
     </style>
 </head>
 <body>
-    <h1>Image Intel</h1>
-    <p>מערכת חילוץ מודיעין מתמונות</p>
-    <form action="/analyze" method="POST">
-        <input type="text" name="folder_path" placeholder="נתיב לתיקיית תמונות" size="40">
-        <br>
-        <button type="submit">נתח תמונות</button>
-    </form>
+
+    <div class="container">
+        <div class="header">
+            <h1>Image Intel</h1>
+            <div class="subtitle">מערכת חילוץ וניתוח נתונים חזותיים</div>
+        </div>
+
+        <form action="/analyze" method="POST">
+            <label for="folder_path">נתיב תיקיית התמונות</label>
+            <input type="text" id="folder_path" name="folder_path" placeholder="לדוגמה: C:\Project\Assets" required>
+
+            <button type="submit">הפעל תהליך ניתוח</button>
+        </form>
+        </div>
+
+
 </body>
 </html>

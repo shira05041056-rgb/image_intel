@@ -13,7 +13,7 @@ def create_report(images_data, map_html, timeline_html, analysis):
     # עיבוד מכשירים/מצלמות - הפיכה לתגיות
     cameras_html = "".join([f"<span class='badge'>{cam}</span> " for cam in analysis.get("unique_cameras", [])])
 
-    # HTML template בעיצוב Bento Grid
+    # HTML template בעיצוב Bento Grid המקורי
     html = f"""
     <!DOCTYPE html>
     <html lang="he" dir="rtl">
@@ -55,13 +55,17 @@ def create_report(images_data, map_html, timeline_html, analysis):
                 box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
             }}
 
-            /* מיקומי גריד */
+            /* מיקומי גריד מחדש */
             .header-card {{ grid-column: span 12; display: flex; justify-content: space-between; align-items: center; background: var(--text-main); color: white; }}
             .stats-card {{ grid-column: span 12; }}
+
+            /* שורה אמצעית: תובנות מימין, ציר זמן משמאל */
             .insights-card {{ grid-column: span 4; }}
+            .timeline-card {{ grid-column: span 8; }}
+
+            /* שורה תחתונה: מכשירים מימין, מפה משמאל */
+            .devices-card {{ grid-column: span 4; }}
             .map-card {{ grid-column: span 8; min-height: 400px; }}
-            .timeline-card {{ grid-column: span 12; }}
-            .devices-card {{ grid-column: span 12; }}
 
             /* אלמנטים פנימיים */
             h1 {{ margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: 0.5px; }}
@@ -117,11 +121,6 @@ def create_report(images_data, map_html, timeline_html, analysis):
                 </ul>
             </div>
 
-            <div class="bento-card map-card">
-                <h2>מפה</h2>
-                {map_html if map_html else '<div class="placeholder-box">ממתין לנתוני מפה...</div>'}
-            </div>
-
             <div class="bento-card timeline-card">
                 <h2>ציר זמן</h2>
                 {timeline_html if timeline_html else '<div class="placeholder-box">ממתין לנתוני ציר זמן...</div>'}
@@ -132,6 +131,11 @@ def create_report(images_data, map_html, timeline_html, analysis):
                 <div>
                     {cameras_html}
                 </div>
+            </div>
+
+            <div class="bento-card map-card">
+                <h2>מפה</h2>
+                {map_html if map_html else '<div class="placeholder-box">ממתין לנתוני מפה...</div>'}
             </div>
         </div>
 
